@@ -6,4 +6,3 @@ google-genai
 pillow
 python-dotenv
 psycopg2-binary
-gunicorn
