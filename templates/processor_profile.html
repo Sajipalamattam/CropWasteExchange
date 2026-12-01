@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Processor Profile · Crop Waste Exchange{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-3xl px-4 py-9">
+  <a class="text-sm font-semibold text-leaf underline" href="{{ url_for('processors') }}">← Processor directory</a>
+  <div class="mt-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm sm:p-8">
+    <p class="text-sm font-bold uppercase tracking-widest text-leaf">Processor Network</p><h1 class="mt-1 text-3xl font-extrabold text-forest">{{ 'Edit' if profile else 'Create' }} your profile</h1><p class="mt-2 text-slate-600">Help farmers and businesses find the right processing partner.</p>
+    <form method="post" class="mt-6 grid sm:grid-cols-2 gap-4">
+      <label class="block text-sm font-semibold sm:col-span-2">Company name<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="company_name" value="{{ profile.company_name if profile else current_user.name }}" required></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Materials required<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="materials_required" value="{{ profile.materials_required if profile else '' }}" placeholder="Banana Pseudostem, Coconut Husk" required></label>
+      <label class="block text-sm font-semibold">Monthly capacity (tonnes)<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="monthly_capacity_tonnes" type="number" step="0.1" min="0.1" value="{{ profile.monthly_capacity_tonnes if profile else '' }}" required></label>
+      <label class="block text-sm font-semibold">Minimum purchase (kg)<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="min_purchase_kg" type="number" step="1" min="1" value="{{ profile.min_purchase_kg if profile else '' }}" required></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Processing technology<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="processing_technology" value="{{ profile.processing_technology if profile else '' }}" placeholder="Mechanical fibre extraction, composting" required></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Products manufactured<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="products_manufactured" value="{{ profile.products_manufactured if profile else '' }}" placeholder="Fibre yarn, compost" required></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Location<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="location" value="{{ profile.location if profile else current_user.location }}" required></label>
+      <label class="sm:col-span-2 flex min-h-12 items-center gap-3 rounded-xl bg-paper px-4 text-sm font-medium"><input type="checkbox" name="offers_processing_service" value="1" {{ 'checked' if profile and profile.offers_processing_service }}> We offer processing services to other businesses</label>
+      <button class="sm:col-span-2 rounded-xl bg-forest px-4 py-3 font-bold text-white hover:bg-leaf">Save processor profile</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

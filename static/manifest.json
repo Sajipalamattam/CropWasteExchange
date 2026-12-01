@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Crop Waste Exchange",
+  "short_name": "CWE",
+  "description": "A circular marketplace connecting agricultural waste suppliers with buyers, processors, and manufacturers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1B4332",
+  "background_color": "#F8F9FA",
+  "icons": [
+    {
+      "src": "/static/icons/cwe-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B4332">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <title>{% block title %}Crop Waste Exchange{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { forest: '#1B4332', leaf: '#2D6A4F', paper: '#F8F9FA' } } } }
+  </script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, sans-serif; }
+    input, select, textarea { font-size: 16px !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-paper text-slate-800 flex flex-col">
+  <header class="sticky top-0 z-50 border-b border-emerald-800/60 bg-[#1B4332] text-white shadow-md">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <div class="flex h-16 items-center justify-between">
+        <a href="{{ url_for('index') }}" class="flex shrink-0 items-center gap-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-300">
+          <span class="rounded-lg bg-emerald-500/20 p-2 text-emerald-200">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5C12 3.5 6 6.4 6 12.2c0 3 2.2 5.3 5.1 5.3 5.8 0 8.7-6 9.4-14Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 21c2-5.3 5.3-8.6 10-11"/></svg>
+          </span>
+          <span class="whitespace-nowrap text-lg font-bold tracking-tight">Crop Waste Exchange</span>
+        </a>
+
+        <div class="hidden items-center space-x-1 text-sm font-medium lg:flex">
+          <div class="relative" data-nav-dropdown>
+            <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 transition hover:bg-emerald-900/70 hover:text-emerald-100 {{ 'bg-emerald-900/80 text-emerald-200' if request.path.startswith('/waste') or request.path.startswith('/products') or request.path.startswith('/processors') else '' }}">
+              Marketplaces
+              <svg class="h-4 w-4 transition-transform" data-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+            </button>
+            <div data-dropdown-panel class="absolute left-0 top-full z-50 mt-2 hidden w-72 rounded-xl border border-gray-100 bg-white py-2 text-gray-800 shadow-xl">
+              <a href="{{ url_for('waste_market') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Raw Waste Marketplace</span><span class="mt-0.5 block text-xs text-gray-500">Browse &amp; buy farm residues</span></a>
+              <a href="{{ url_for('product_market') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Finished Products</span><span class="mt-0.5 block text-xs text-gray-500">Eco-friendly value-added goods</span></a>
+              <a href="{{ url_for('processors') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Processor Network</span><span class="mt-0.5 block text-xs text-gray-500">Verified recycling &amp; processing units</span></a>
+            </div>
+          </div>
+
+          <div class="relative" data-nav-dropdown>
+            <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 transition hover:bg-emerald-900/70 hover:text-emerald-100 {{ 'bg-emerald-900/80 text-emerald-200' if request.path.startswith('/business-connect') or request.path.startswith('/logistics') or request.path.startswith('/market-intelligence') else '' }}">
+              B2B &amp; Logistics
+              <svg class="h-4 w-4 transition-transform" data-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+            </button>
+            <div data-dropdown-panel class="absolute left-0 top-full z-50 mt-2 hidden w-72 rounded-xl border border-gray-100 bg-white py-2 text-gray-800 shadow-xl">
+              <a href="{{ url_for('business_connect') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Business Connect</span><span class="mt-0.5 block text-xs text-gray-500">Bulk monthly sourcing contracts</span></a>
+              <a href="{{ url_for('logistics') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Logistics &amp; Transport</span><span class="mt-0.5 block text-xs text-gray-500">Pickup jobs &amp; verified haulers</span></a>
+              <a href="{{ url_for('market_intelligence') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Market Intelligence</span><span class="mt-0.5 block text-xs text-gray-500">Live prices, demand &amp; CO₂ impact</span></a>
+            </div>
+          </div>
+
+          <div class="relative" data-nav-dropdown>
+            <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1 rounded-lg px-3 py-2 transition hover:bg-emerald-900/70 hover:text-emerald-100 {{ 'bg-emerald-900/80 text-emerald-200' if request.path.startswith('/discover') or request.path.startswith('/ai/') else '' }}">
+              AI &amp; Tools <span class="rounded-full bg-emerald-400/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200">AI</span>
+              <svg class="h-4 w-4 transition-transform" data-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+            </button>
+            <div data-dropdown-panel class="absolute left-0 top-full z-50 mt-2 hidden w-72 rounded-xl border border-gray-100 bg-white py-2 text-gray-800 shadow-xl">
+              <a href="{{ url_for('discover') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">Smart Match Explorer</span><span class="mt-0.5 block text-xs text-gray-500">Instant waste-to-buyer matching</span></a>
+              <a href="{{ url_for('ai_waste_finder') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">AI Waste Opportunity Finder</span><span class="mt-0.5 block text-xs text-gray-500">Identify waste &amp; value pathways</span></a>
+              <a href="{{ url_for('ai_marketing_studio') }}" class="block px-4 py-3 hover:bg-emerald-50"><span class="block font-semibold">AI Marketing Studio</span><span class="mt-0.5 block text-xs text-gray-500">Generate branding &amp; product copy</span></a>
+            </div>
+          </div>
+
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="rounded-lg px-3 py-2 transition hover:bg-emerald-900/70 hover:text-emerald-100 {{ 'bg-emerald-900/80 text-emerald-200' if request.path.startswith('/dashboard') else '' }}">Dashboard</a>
+            <a href="{{ url_for('orders') }}" class="rounded-lg px-3 py-2 transition hover:bg-emerald-900/70 hover:text-emerald-100 {{ 'bg-emerald-900/80 text-emerald-200' if request.path.startswith('/orders') else '' }}">Orders</a>
+            {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}" class="rounded-lg px-3 py-2 transition hover:bg-emerald-900/70 hover:text-emerald-100 {{ 'bg-emerald-900/80 text-emerald-200' if request.path.startswith('/admin') else '' }}">Admin</a>{% endif %}
+          {% endif %}
+        </div>
+
+        <div class="hidden shrink-0 items-center space-x-3 lg:flex">
+          {% if current_user.is_authenticated %}
+            <div class="relative" data-nav-dropdown>
+              <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm transition hover:bg-white/10">
+                <span class="max-w-28 truncate font-semibold">{{ current_user.name }}</span>
+                <span class="rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs text-emerald-100">{{ current_user.role|title }}</span>
+                <svg class="h-4 w-4 transition-transform" data-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.47a.75.75 0 0 1 1.06 0L10 11.19l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.53a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+              </button>
+              <div data-dropdown-panel class="absolute right-0 top-full z-50 mt-2 hidden w-60 rounded-xl border border-gray-100 bg-white py-2 text-gray-800 shadow-xl">
+                <a href="{{ url_for('dashboard') }}" class="block px-4 py-2.5 hover:bg-emerald-50">Dashboard</a>
+                <a href="{{ url_for('orders') }}" class="block px-4 py-2.5 hover:bg-emerald-50">My Orders</a>
+                {% if current_user.role in ['processor', 'manufacturer'] %}<a href="{{ url_for('processor_profile') }}" class="block px-4 py-2.5 hover:bg-emerald-50">Processor Profile</a>{% endif %}
+                {% if current_user.role == 'transporter' %}<a href="{{ url_for('transporter_profile') }}" class="block px-4 py-2.5 hover:bg-emerald-50">Transporter Profile</a>{% endif %}
+                {% if current_user.role == 'farmer' %}<a href="{{ url_for('add_waste') }}" class="block px-4 py-2.5 hover:bg-emerald-50">List Waste</a>{% endif %}
+                {% if current_user.role == 'manufacturer' %}<a href="{{ url_for('add_product') }}" class="block px-4 py-2.5 hover:bg-emerald-50">Add Product</a>{% endif %}
+                <div class="my-1 border-t border-gray-100"></div>
+                <form action="{{ url_for('logout') }}" method="post"><button class="block w-full px-4 py-2.5 text-left font-medium text-red-600 hover:bg-red-50" type="submit">Logout</button></form>
+              </div>
+            </div>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="whitespace-nowrap px-3 py-2 text-sm font-medium text-emerald-100 transition hover:text-white">Sign in</a>
+            <a href="{{ url_for('register') }}" class="whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#1B4332] shadow-sm transition hover:bg-emerald-50">Join free</a>
+          {% endif %}
+        </div>
+
+        <button type="button" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center rounded-lg p-2 text-emerald-50 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-emerald-300 lg:hidden">
+          <svg id="mobile-menu-open-icon" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="mobile-menu-close-icon" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-emerald-800/70 pb-4 pt-3 lg:hidden">
+        <div class="space-y-4 text-sm">
+          <section><h2 class="px-3 text-xs font-bold uppercase tracking-widest text-emerald-300">Marketplaces</h2><div class="mt-1 space-y-0.5">
+            <a href="{{ url_for('waste_market') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Raw Waste Marketplace</a>
+            <a href="{{ url_for('product_market') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Finished Products</a>
+            <a href="{{ url_for('processors') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Processor Network</a>
+          </div></section>
+          <section><h2 class="px-3 text-xs font-bold uppercase tracking-widest text-emerald-300">B2B &amp; Logistics</h2><div class="mt-1 space-y-0.5">
+            <a href="{{ url_for('business_connect') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Business Connect</a>
+            <a href="{{ url_for('logistics') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Logistics &amp; Transport</a>
+            <a href="{{ url_for('market_intelligence') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Market Intelligence</a>
+          </div></section>
+          <section><h2 class="px-3 text-xs font-bold uppercase tracking-widest text-emerald-300">AI &amp; Tools</h2><div class="mt-1 space-y-0.5">
+            <a href="{{ url_for('discover') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Smart Match Explorer</a>
+            <a href="{{ url_for('ai_waste_finder') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">AI Waste Opportunity Finder</a>
+            <a href="{{ url_for('ai_marketing_studio') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">AI Marketing Studio</a>
+          </div></section>
+          <section><h2 class="px-3 text-xs font-bold uppercase tracking-widest text-emerald-300">Account</h2><div class="mt-1 space-y-0.5">
+            {% if current_user.is_authenticated %}
+              <a href="{{ url_for('dashboard') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Dashboard</a>
+              <a href="{{ url_for('orders') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">My Orders</a>
+              {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Admin</a>{% endif %}
+              {% if current_user.role in ['processor', 'manufacturer'] %}<a href="{{ url_for('processor_profile') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Processor Profile</a>{% endif %}
+              {% if current_user.role == 'transporter' %}<a href="{{ url_for('transporter_profile') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Transporter Profile</a>{% endif %}
+              {% if current_user.role == 'farmer' %}<a href="{{ url_for('add_waste') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">List Waste</a>{% endif %}
+              {% if current_user.role == 'manufacturer' %}<a href="{{ url_for('add_product') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Add Product</a>{% endif %}
+              <form action="{{ url_for('logout') }}" method="post" class="pt-1"><button class="block w-full rounded-lg px-3 py-2.5 text-left font-semibold text-red-200 hover:bg-white/10" type="submit">Logout</button></form>
+            {% else %}
+              <a href="{{ url_for('login') }}" class="block rounded-lg px-3 py-2.5 hover:bg-white/10">Sign in</a>
+              <a href="{{ url_for('register') }}" class="mt-1 block rounded-lg bg-white px-3 py-2.5 font-semibold text-[#1B4332] hover:bg-emerald-50">Join free</a>
+            {% endif %}
+          </div></section>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <script>
+    (() => {
+      const dropdowns = Array.from(document.querySelectorAll('[data-nav-dropdown]'));
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('mobile-menu-open-icon');
+      const closeIcon = document.getElementById('mobile-menu-close-icon');
+
+      const closeDropdowns = (except = null) => {
+        dropdowns.forEach((dropdown) => {
+          if (dropdown === except) return;
+          const button = dropdown.querySelector('[data-dropdown-toggle]');
+          const panel = dropdown.querySelector('[data-dropdown-panel]');
+          const chevron = dropdown.querySelector('[data-chevron]');
+          panel.classList.add('hidden');
+          button.setAttribute('aria-expanded', 'false');
+          chevron.classList.remove('rotate-180');
+        });
+      };
+
+      const toggleDropdown = (dropdown, forceOpen = null) => {
+        const button = dropdown.querySelector('[data-dropdown-toggle]');
+        const panel = dropdown.querySelector('[data-dropdown-panel]');
+        const chevron = dropdown.querySelector('[data-chevron]');
+        const shouldOpen = forceOpen === null ? panel.classList.contains('hidden') : forceOpen;
+        closeDropdowns(dropdown);
+        panel.classList.toggle('hidden', !shouldOpen);
+        button.setAttribute('aria-expanded', String(shouldOpen));
+        chevron.classList.toggle('rotate-180', shouldOpen);
+      };
+
+      dropdowns.forEach((dropdown) => {
+        const button = dropdown.querySelector('[data-dropdown-toggle]');
+        button.addEventListener('click', (event) => {
+          event.stopPropagation();
+          toggleDropdown(dropdown);
+        });
+        dropdown.addEventListener('mouseenter', () => toggleDropdown(dropdown, true));
+        dropdown.addEventListener('mouseleave', () => toggleDropdown(dropdown, false));
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('[data-nav-dropdown]')) closeDropdowns();
+        if (!event.target.closest('nav') && !mobileMenu.classList.contains('hidden')) setMobileMenu(false);
+      });
+
+      const setMobileMenu = (isOpen) => {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
+      };
+
+      mobileToggle.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMobileMenu(false)));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeDropdowns();
+          setMobileMenu(false);
+        }
+      });
+    })();
+  </script>
+  <main class="flex-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="mx-auto max-w-7xl px-4 pt-4 space-y-2">{% for category, message in messages %}
+        <div role="status" class="rounded-xl border px-4 py-3 text-sm {{ 'bg-emerald-50 border-emerald-200 text-emerald-900' if category == 'success' else ('bg-red-50 border-red-200 text-red-800' if category == 'error' else 'bg-blue-50 border-blue-200 text-blue-900') }}">{{ message }}</div>
+      {% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="mt-12 bg-forest text-emerald-50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-7 flex flex-col sm:flex-row justify-between gap-2 text-sm">
+      <span class="font-semibold">🌱 Waste less. Grow more.</span>
+      <span>Connecting Tamil Nadu's farms to a circular future.</span>
+    </div>
+  </footer>
+</body>
+</html>

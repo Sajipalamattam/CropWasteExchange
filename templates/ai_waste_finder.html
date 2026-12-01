@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}AI Waste Opportunity Finder · Crop Waste Exchange{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 sm:px-6 py-9">
+  <div class="rounded-3xl bg-forest p-6 text-white sm:p-9">
+    <p class="text-sm font-bold uppercase tracking-widest text-emerald-200">AI Waste Opportunity Finder</p>
+    <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Turn a waste photo or description into an opportunity</h1>
+    <p class="mt-3 max-w-3xl text-emerald-50">Explore potential reuse pathways, practical quality guidance, and live matches from the CWE network. Results are indicative and should be assessed locally.</p>
+    <form method="post" enctype="multipart/form-data" class="mt-6 rounded-2xl bg-white p-4 text-slate-800 sm:p-6">
+      <label class="block text-sm font-bold" for="waste_text">Describe your material</label>
+      <input id="waste_text" name="waste_text" value="{{ material }}" list="waste-choices" class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" placeholder="e.g. Banana Pseudostem">
+      <datalist id="waste-choices"><option>Banana Pseudostem</option><option>Coconut Husk</option><option>Rice Straw</option><option>Sugarcane Bagasse</option><option>Cattle Manure</option><option>Vegetable Waste</option></datalist>
+      <div class="mt-3 flex flex-wrap gap-2">{% for material_chip in ['Banana Pseudostem','Coconut Husk','Rice Straw','Sugarcane Bagasse','Cattle Manure','Vegetable Waste'] %}<button type="button" class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-forest hover:bg-emerald-100" onclick="document.getElementById('waste_text').value={{ material_chip|tojson }}">{{ material_chip }}</button>{% endfor %}</div>
+      <div class="mt-4 grid sm:grid-cols-3 gap-3">
+        <label class="block text-sm font-semibold">Available quantity (kg)<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" type="number" min="1" step="1" name="quantity_kg" value="{{ quantity_kg|int }}"></label>
+        <label class="block text-sm font-semibold">Output language<select class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3" name="language">{% for option in ['English','Tamil','Hindi'] %}<option {{ 'selected' if language == option }}>{{ option }}</option>{% endfor %}</select></label>
+        <label class="block text-sm font-semibold">Photo <span class="font-normal text-slate-500">(JPG, PNG, WEBP · max 5 MB)</span><input class="mt-1 block w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
+      </div>
+      <button class="mt-4 w-full rounded-xl bg-forest px-5 py-3 font-bold text-white hover:bg-leaf sm:w-auto">Analyze opportunities</button>
+    </form>
+  </div>
+
+  {% if result %}
+  <div class="mt-8 flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm sm:p-7">
+    <div><p class="text-xs font-bold uppercase tracking-widest text-leaf">Material identified</p><h2 class="mt-1 text-2xl font-extrabold text-forest">{{ result.identified_material }}</h2><div class="mt-2 flex flex-wrap items-center gap-2"><span class="rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-900">{{ result.category }}</span><span class="text-sm text-slate-500">{{ result.confidence_note }}</span><span class="rounded-full bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600">{{ result.source|replace('_',' ') }}</span></div></div>
+    <a class="rounded-xl bg-forest px-5 py-3 text-center font-bold text-white hover:bg-leaf" href="{{ url_for('add_waste', title=result.identified_material, category=result.category, description=result.potential_applications|join(', ') ~ '. Processing options: ' ~ result.processing_methods|join(', ')) }}">List This Waste on CWE →</a>
+  </div>
+  <div class="mt-5 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for heading, items in [('Potential Products',result.potential_applications),('Processing Methods',result.processing_methods),('Target Industries',result.target_industries),('Quality & Safety Considerations',result.quality_considerations)] %}<article class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"><h3 class="font-bold text-forest">{{ heading }}</h3><ul class="mt-3 space-y-2 text-sm text-slate-700">{% for item in items %}<li class="flex gap-2"><span class="text-leaf">•</span><span>{{ item }}</span></li>{% endfor %}</ul></article>{% endfor %}
+  </div>
+  <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"><span class="font-bold">Please note:</span> {{ result.disclaimer }}</div>
+  <div class="mt-8 grid lg:grid-cols-2 gap-6">
+    <section><div class="flex items-end justify-between"><div><p class="text-xs font-bold uppercase tracking-widest text-leaf">CWE network</p><h2 class="mt-1 text-2xl font-bold text-forest">Matching processors</h2></div><a class="text-sm font-semibold text-leaf underline" href="{{ url_for('processors') }}">Directory →</a></div>
+      <div class="mt-3 space-y-3">{% for match in matching_processors %}<article class="rounded-2xl bg-white p-5 shadow-sm"><div class="flex justify-between gap-3"><a class="font-bold text-forest underline" href="{{ url_for('processors', material=result.identified_material) }}">{{ match.processor.company_name }}</a><span class="h-fit whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-900">{{ match.match_score }}% Match</span></div><p class="mt-2 text-sm text-slate-600">{{ match.processor.location }} · {{ match.match_reasons|join(' · ') }}</p></article>{% else %}<p class="rounded-xl bg-white p-5 text-slate-600">No matching processors listed yet.</p>{% endfor %}</div>
+    </section>
+    <section><div class="flex items-end justify-between"><div><p class="text-xs font-bold uppercase tracking-widest text-leaf">Bulk sourcing</p><h2 class="mt-1 text-2xl font-bold text-forest">Open requirements</h2></div><a class="text-sm font-semibold text-leaf underline" href="{{ url_for('business_connect') }}">Business Connect →</a></div>
+      <div class="mt-3 space-y-3">{% for match in matching_requirements %}<article class="rounded-2xl bg-white p-5 shadow-sm"><div class="flex justify-between gap-3"><a class="font-bold text-forest underline" href="{{ url_for('requirement_detail', requirement_id=match.requirement.id) }}">{{ match.requirement.title }}</a><span class="h-fit whitespace-nowrap rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-900">{{ match.match_score }}% Match</span></div><p class="mt-2 text-sm text-slate-600">{{ match.requirement.location }} · {{ match.match_reasons|join(' · ') }}</p></article>{% else %}<p class="rounded-xl bg-white p-5 text-slate-600">No matching open requirements found.</p>{% endfor %}</div>
+    </section>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

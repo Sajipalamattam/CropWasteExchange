@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}List agricultural waste · Crop Waste Exchange{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-3xl px-4 py-9">
+  <a class="text-sm font-semibold text-leaf underline" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+  <div class="mt-4 rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-100"><p class="text-sm font-bold uppercase tracking-widest text-leaf">For farmers & sellers</p><h1 class="mt-1 text-3xl font-extrabold text-forest">List agricultural waste</h1><p class="mt-2 text-slate-600">Share the details buyers need to give your material a second life.</p>
+    <form method="post" enctype="multipart/form-data" class="mt-6 grid sm:grid-cols-2 gap-4">
+      <label class="block text-sm font-semibold sm:col-span-2">Listing title<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="title" value="{{ prefill.title }}" placeholder="e.g. Dry coconut husks" required></label>
+      <label class="block text-sm font-semibold">Category<select class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3" name="category" required>{% for category in waste_categories %}<option value="{{ category }}" {{ 'selected' if prefill.category == category }}>{{ category }}</option>{% endfor %}</select></label>
+      <label class="block text-sm font-semibold">Condition<select class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3" name="condition"><option>Fresh</option><option>Dry</option><option>Semi-dry</option><option>Processed</option></select></label>
+      <label class="block text-sm font-semibold">Available quantity (kg)<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="quantity_kg" type="number" step="0.1" min="0.1" required></label>
+      <label class="block text-sm font-semibold">Price per kg (₹)<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="price_per_kg" type="number" step="0.01" min="0" required></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Location<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="location" value="{{ current_user.location }}" placeholder="Town, district" required></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Description<textarea class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="description" rows="4" placeholder="Tell buyers about quality, collection timing, or pickup…">{{ prefill.description }}</textarea></label>
+      <label class="block text-sm font-semibold sm:col-span-2">Photo <span class="font-normal text-slate-500">(optional, JPG/PNG/WEBP/GIF; max 5 MB)</span><input class="mt-1 block w-full rounded-xl border border-slate-300 px-4 py-3" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,image/*"></label>
+      <button class="sm:col-span-2 rounded-xl bg-forest px-4 py-3 font-bold text-white hover:bg-leaf">Publish listing</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

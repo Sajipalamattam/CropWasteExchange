@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Crop Waste Exchange{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-md px-4 py-12">
+  <div class="rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-100">
+    <p class="font-bold text-leaf uppercase tracking-widest text-xs">Welcome back</p><h1 class="mt-2 text-3xl font-extrabold text-forest">Sign in</h1><p class="mt-2 text-slate-600">Pick up where your circular journey left off.</p>
+    <form method="post" class="mt-6 space-y-4">
+      <label class="block text-sm font-semibold">Email<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" type="email" name="email" required autocomplete="email"></label>
+      <label class="block text-sm font-semibold">Password<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" type="password" name="password" required autocomplete="current-password"></label>
+      <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="remember"> Keep me signed in</label>
+      <button class="w-full rounded-xl bg-forest px-4 py-3 font-bold text-white hover:bg-leaf">Sign in</button>
+    </form>
+    <p class="mt-5 text-sm text-slate-600">New here? <a class="font-bold text-leaf underline" href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

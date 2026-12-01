@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Crop Waste Exchange — Turn farm leftovers into opportunity{% endblock %}
+{% block content %}
+<section class="bg-forest text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="uppercase tracking-[.2em] text-emerald-200 text-xs font-bold mb-4">A circular economy, rooted in agriculture</p>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">Your farm's leftovers are someone else's <span class="text-emerald-300">raw material.</span></h1>
+      <p class="mt-5 text-lg text-emerald-50/90 max-w-xl">Connect agricultural waste with the people who can turn it into useful, sustainable products. Keep value local and waste out of the field.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="{{ url_for('waste_market') }}" class="rounded-xl bg-white px-5 py-3 font-bold text-forest hover:bg-emerald-50">Browse available waste →</a>
+        <a href="{{ url_for('register') }}" class="rounded-xl border border-white/40 px-5 py-3 font-semibold hover:bg-white/10">Join the exchange</a>
+      </div>
+    </div>
+    <div class="rounded-3xl bg-white/10 p-8 sm:p-10 border border-white/10">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white p-5 text-forest"><span class="text-3xl">🌾</span><h2 class="mt-3 font-bold">Farm leftovers</h2><p class="mt-1 text-sm text-slate-600">Residues, husks, manure & more</p></div>
+        <div class="rounded-2xl bg-emerald-100 p-5 text-forest"><span class="text-3xl">♻️</span><h2 class="mt-3 font-bold">Local processing</h2><p class="mt-1 text-sm text-slate-600">Buy, collect and transform</p></div>
+        <div class="col-span-2 rounded-2xl bg-leaf p-5 text-white flex items-center justify-between"><div><h2 class="font-bold text-lg">Better materials. Better soil.</h2><p class="mt-1 text-sm text-emerald-50">A new life for every harvest by-product.</p></div><span class="text-4xl">🌱</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+  <div class="text-center max-w-2xl mx-auto"><p class="text-leaf text-sm font-bold uppercase tracking-widest">The three-tier ecosystem</p><h2 class="mt-2 text-3xl font-extrabold text-forest">From farm residue to finished good</h2><p class="mt-3 text-slate-600">One connected marketplace creates value at every step.</p></div>
+  <div class="mt-9 grid md:grid-cols-3 gap-5">
+    {% for number, icon, title, copy in [('01','🌾','Farmers & sellers','List crop residues and earn from material that might otherwise go unused.'),('02','🛠️','Buyers & processors','Find reliable local inputs and turn them into feedstock, fibre, compost and more.'),('03','🪴','Makers & consumers','Discover practical, sustainable products made from agricultural by-products.')] %}
+    <article class="rounded-2xl bg-white p-6 shadow-sm border border-slate-100"><div class="flex items-center justify-between"><span class="text-3xl">{{ icon }}</span><span class="text-sm font-bold text-leaf">{{ number }}</span></div><h3 class="mt-4 text-xl font-bold text-forest">{{ title }}</h3><p class="mt-2 leading-relaxed text-slate-600">{{ copy }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+<section class="mx-auto max-w-7xl px-4 sm:px-6 pb-12">
+  <div class="flex items-end justify-between gap-4"><div><p class="text-sm font-bold text-leaf uppercase tracking-widest">Around the region</p><h2 class="mt-1 text-2xl font-bold text-forest">Fresh opportunities</h2></div><a class="font-semibold text-leaf hover:underline" href="{{ url_for('waste_market') }}">View all waste →</a></div>
+  <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{% for listing in latest_listings %}
+    <a class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md" href="{{ url_for('waste_detail', listing_id=listing.id) }}"><img class="h-40 w-full object-cover" src="{{ url_for('static', filename='uploads/' ~ (listing.image_filename or 'placeholder.svg')) }}" alt=""><div class="p-5"><p class="text-xs font-bold uppercase tracking-wide text-leaf">{{ listing.category }}</p><h3 class="mt-1 text-lg font-bold">{{ listing.title }}</h3><p class="mt-2 text-sm text-slate-600">{{ listing.quantity_kg|int }} kg · {{ listing.location }}</p></div></a>
+  {% else %}<div class="sm:col-span-2 lg:col-span-3 rounded-xl bg-white p-6 text-slate-600">New listings are on their way. <a class="text-leaf underline" href="{{ url_for('register') }}">Be the first to join.</a></div>{% endfor %}</div>
+  <p class="mt-6 text-sm text-slate-500">{{ products_count }} sustainable products listed in the marketplace.</p>
+</section>
+{% endblock %}

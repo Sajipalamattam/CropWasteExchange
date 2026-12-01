@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Join the exchange · Crop Waste Exchange{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-2xl px-4 py-10">
+  <div class="rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-slate-100">
+    <p class="font-bold text-leaf uppercase tracking-widest text-xs">Join the community</p><h1 class="mt-2 text-3xl font-extrabold text-forest">Create your account</h1><p class="mt-2 text-slate-600">Choose the role that best describes how you take part.</p>
+    <form method="post" class="mt-6 grid sm:grid-cols-2 gap-4">
+      <label class="block text-sm font-semibold">Name or business name<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="name" required autocomplete="name"></label>
+      <label class="block text-sm font-semibold">Email<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" type="email" name="email" required autocomplete="email"></label>
+      <label class="block text-sm font-semibold">Password <span class="font-normal text-slate-500">(8+ characters)</span><input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+      <label class="block text-sm font-semibold">I am a…<select class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-4 py-3" name="role" required>{% for role in roles %}<option value="{{ role }}">{{ role|capitalize }}</option>{% endfor %}</select></label>
+      <label class="block text-sm font-semibold">Location<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" name="location" placeholder="Town, Tamil Nadu"></label>
+      <label class="block text-sm font-semibold">Phone (optional)<input class="mt-1 w-full rounded-xl border border-slate-300 px-4 py-3" type="tel" name="phone" autocomplete="tel"></label>
+      <button class="sm:col-span-2 mt-2 w-full rounded-xl bg-forest px-4 py-3 font-bold text-white hover:bg-leaf">Create account</button>
+    </form>
+    <p class="mt-5 text-sm text-slate-600">Already a member? <a class="font-bold text-leaf underline" href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}
